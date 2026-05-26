@@ -1,0 +1,11 @@
+# Conveyor Belt Sorting System - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Modbus TCP client for Factory I/O communication
+pymodbus>=3.6
+
+# MQTT client for ThingsBoard real-time events and RPC
+paho-mqtt>=2.0
+
+# HTTP client for ThingsBoard periodic telemetry
+requests>=2.31

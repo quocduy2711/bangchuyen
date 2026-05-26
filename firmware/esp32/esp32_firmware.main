@@ -1,0 +1,92 @@
+/*
+ * esp32_firmware.main
+ * 
+ * Arduino-style entry point for the ESP32 supplementary controller.
+ * Contains setup() and loop() functions.
+ * 
+ * NOTE: Rename this file to esp32_firmware.ino when using Arduino IDE,
+ *       or configure PlatformIO to use this as the main source file.
+ * 
+ * Board: ESP32 DevKit V1
+ * Framework: Arduino
+ * Required Libraries:
+ *   - PubSubClient (MQTT)
+ *   - ArduinoJson (JSON parsing/serialization)
+ *   - WiFi (built-in ESP32)
+ */
+
+#include "esp32_firmware.h"
+
+// ══════════════════════════════════════════════
+// Arduino Setup - Runs once at startup
+// ══════════════════════════════════════════════
+
+void setup() {
+    // Initialize serial communication for debugging
+    Serial.begin(115200);
+    delay(1000);  // Wait for serial monitor to connect
+
+    Serial.println();
+    Serial.println("════════════════════════════════════════");
+    Serial.println("  ESP32 Conveyor Belt Edge Controller");
+    Serial.println("  Firmware Version: 1.0.0");
+    Serial.println("════════════════════════════════════════");
+    Serial.println();
+
+    // Initialize device state with defaults
+    device_state.machine_running    = false;
+    device_state.alarm_active       = false;
+    device_state.emergency_active   = false;
+    device_state.current_mode       = "auto";
+    device_state.uptime_ms          = 0;
+    device_state.wifi_rssi          = 0;
+    device_state.free_heap          = 0;
+    device_state.last_rpc_timestamp = 0;
+
+    // Step 1: Configure hardware pins
+    Serial.println("[Setup] Step 1/3: Configuring hardware pins...");
+    setup_pins();
+
+    // Step 2: Connect to WiFi
+    Serial.println("[Setup] Step 2/3: Connecting to WiFi...");
+    setup_wifi();
+
+    // Step 3: Configure MQTT
+    Serial.println("[Setup] Step 3/3: Configuring MQTT client...");
+    setup_mqtt();
+
+    Serial.println();
+    Serial.println("[Setup] Initialization complete!");
+    Serial.println("[Setup] Entering main loop...");
+    Serial.println("────────────────────────────────────────");
+}
+
+// ══════════════════════════════════════════════
+// Arduino Loop - Runs repeatedly
+// ══════════════════════════════════════════════
+
+void loop() {
+    // 1. Maintain WiFi connection
+    check_wifi_connection();
+
+    // 2. Maintain MQTT connection
+    if (WiFi.status() == WL_CONNECTED) {
+        if (!mqtt_client.connected()) {
+            mqtt_reconnect();
+        }
+        // Process incoming MQTT messages
+        mqtt_client.loop();
+    }
+
+    // 3. Publish periodic telemetry
+    publish_telemetry();
+
+    // 4. Update LED indicators
+    update_status_leds();
+
+    // 5. Heartbeat blink (shows firmware is running)
+    heartbeat_blink();
+
+    // Small delay to prevent watchdog timer issues
+    delay(10);
+}

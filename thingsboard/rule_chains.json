@@ -1,0 +1,132 @@
+{
+  "rule_chains": [
+    {
+      "name": "Conveyor Belt - Jam Alarm Rule Chain",
+      "description": "Monitors jam_alarm telemetry and creates Critical alarms when jam is detected.",
+      "type": "CORE",
+      "nodes": [
+        {
+          "name": "Check Jam Alarm",
+          "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+          "configuration": {
+            "jsScript": "return msg.jam_alarm === true;"
+          }
+        },
+        {
+          "name": "Create Jam Alarm",
+          "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+          "configuration": {
+            "alarmType": "ConveyorJam",
+            "severity": "CRITICAL",
+            "alarmDetailsBuildJs": "var details = {};\ndetails.message = 'Conveyor jam detected: no product removal within timeout period.';\ndetails.machine_status = msg.machine_status;\ndetails.timestamp = metadata.ts;\nreturn details;",
+            "useMessageAlarmData": false
+          }
+        },
+        {
+          "name": "Clear Jam Alarm",
+          "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+          "configuration": {
+            "alarmType": "ConveyorJam",
+            "alarmDetailsBuildJs": "var details = {};\ndetails.message = 'Conveyor jam resolved.';\nreturn details;"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "fromIndex": 0,
+          "toIndex": 1,
+          "type": "True"
+        },
+        {
+          "fromIndex": 0,
+          "toIndex": 2,
+          "type": "False"
+        }
+      ]
+    },
+    {
+      "name": "Conveyor Belt - Emergency Alarm Rule Chain",
+      "description": "Monitors emergency telemetry and creates Critical alarms when emergency stop is activated.",
+      "type": "CORE",
+      "nodes": [
+        {
+          "name": "Check Emergency",
+          "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+          "configuration": {
+            "jsScript": "return msg.emergency === true;"
+          }
+        },
+        {
+          "name": "Create Emergency Alarm",
+          "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+          "configuration": {
+            "alarmType": "EmergencyStop",
+            "severity": "CRITICAL",
+            "alarmDetailsBuildJs": "var details = {};\ndetails.message = 'Emergency stop activated!';\ndetails.machine_status = msg.machine_status;\ndetails.timestamp = metadata.ts;\nreturn details;",
+            "useMessageAlarmData": false
+          }
+        },
+        {
+          "name": "Clear Emergency Alarm",
+          "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+          "configuration": {
+            "alarmType": "EmergencyStop",
+            "alarmDetailsBuildJs": "var details = {};\ndetails.message = 'Emergency stop released and reset.';\nreturn details;"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "fromIndex": 0,
+          "toIndex": 1,
+          "type": "True"
+        },
+        {
+          "fromIndex": 0,
+          "toIndex": 2,
+          "type": "False"
+        }
+      ]
+    },
+    {
+      "name": "Conveyor Belt - Analytics Rule Chain",
+      "description": "Classifies products into types (A/B/C) based on product ID for analytics dashboards.",
+      "type": "CORE",
+      "nodes": [
+        {
+          "name": "Check Has Product ID",
+          "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+          "configuration": {
+            "jsScript": "return msg.current_product_id !== undefined && msg.current_product_id > 0;"
+          }
+        },
+        {
+          "name": "Classify Product Type",
+          "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+          "configuration": {
+            "jsScript": "var productId = msg.current_product_id;\nvar productType = 'Unknown';\n\nif (productId === 1 || productId === 2) {\n    productType = 'Type A';\n} else if (productId === 3 || productId === 4) {\n    productType = 'Type B';\n} else if (productId === 5 || productId === 6) {\n    productType = 'Type C';\n}\n\nmsg.product_type = productType;\nmsg.product_category = productType;\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};"
+          }
+        },
+        {
+          "name": "Save Classified Telemetry",
+          "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+          "configuration": {
+            "defaultTTL": 0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "fromIndex": 0,
+          "toIndex": 1,
+          "type": "True"
+        },
+        {
+          "fromIndex": 1,
+          "toIndex": 2,
+          "type": "Success"
+        }
+      ]
+    }
+  ]
+}

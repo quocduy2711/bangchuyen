@@ -1,0 +1,1155 @@
+{
+  "title": "Conveyor Belt Sorting System Dashboard",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "Factory I/O Conveyor Belt Sorting System - Real-time monitoring and control dashboard",
+    "widgets": {
+      "widget_machine_status": {
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "value_card",
+        "type": "latest",
+        "title": "Machine Status",
+        "sizeX": 6,
+        "sizeY": 3,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "machine_status",
+                  "type": "timeseries",
+                  "label": "Machine Status",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value === 'running') return '<span style=\"color: #4CAF50; font-weight: bold; font-size: 24px;\">● RUNNING</span>';\nif (value === 'stop') return '<span style=\"color: #9E9E9E; font-weight: bold; font-size: 24px;\">● STOPPED</span>';\nif (value === 'jam') return '<span style=\"color: #F44336; font-weight: bold; font-size: 24px;\">● JAM DETECTED</span>';\nif (value === 'emergency') return '<span style=\"color: #F44336; font-weight: bold; font-size: 24px;\">● EMERGENCY</span>';\nreturn '<span style=\"color: #FF9800; font-weight: bold; font-size: 24px;\">● ' + value + '</span>';"
+                  }
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top",
+            "label": "Machine Status",
+            "cardType": "value",
+            "background": {
+              "type": "color",
+              "color": "#FFFFFF"
+            },
+            "padding": "16px"
+          },
+          "title": "Machine Status",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_mode_indicator": {
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "value_card",
+        "type": "latest",
+        "title": "Operating Mode",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 0,
+        "col": 6,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "mode",
+                  "type": "timeseries",
+                  "label": "Mode",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value === 'auto') return '<span style=\"color: #2196F3; font-weight: bold; font-size: 22px;\">⚙ AUTO</span>';\nif (value === 'manual') return '<span style=\"color: #FF9800; font-weight: bold; font-size: 22px;\">✋ MANUAL</span>';\nreturn '<span style=\"font-size: 22px;\">' + value + '</span>';"
+                  }
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top",
+            "label": "Operating Mode",
+            "cardType": "value",
+            "background": {
+              "type": "color",
+              "color": "#FFFFFF"
+            },
+            "padding": "16px"
+          },
+          "title": "Operating Mode",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_emergency_status": {
+        "isSystemType": true,
+        "bundleAlias": "alarm",
+        "typeAlias": "alarms_count",
+        "type": "alarm",
+        "title": "Emergency / Active Alarms",
+        "sizeX": 4,
+        "sizeY": 3,
+        "row": 0,
+        "col": 10,
+        "config": {
+          "datasources": [],
+          "alarmSource": {
+            "type": "entity",
+            "entityAliasId": "conveyor_belt_device",
+            "dataKeys": []
+          },
+          "settings": {
+            "alarmsTitle": "Active Alarms",
+            "alarmSeverityList": ["CRITICAL", "MAJOR", "MINOR", "WARNING"],
+            "alarmStatusList": ["ACTIVE_UNACK", "ACTIVE_ACK"],
+            "background": {
+              "type": "color",
+              "color": "#FFFFFF"
+            },
+            "countFont": {
+              "size": 52,
+              "sizeUnit": "px",
+              "weight": "bold",
+              "style": "normal",
+              "family": "Roboto"
+            },
+            "labelFont": {
+              "size": 16,
+              "sizeUnit": "px",
+              "weight": "500",
+              "style": "normal",
+              "family": "Roboto"
+            },
+            "severityColors": {
+              "CRITICAL": "#F44336",
+              "MAJOR": "#FF9800",
+              "MINOR": "#FFEB3B",
+              "WARNING": "#FFC107"
+            }
+          },
+          "title": "Active Alarms",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_counter_1": {
+        "isSystemType": true,
+        "bundleAlias": "digital_gauges",
+        "typeAlias": "digital_simple_gauge",
+        "type": "latest",
+        "title": "Counter 1 (Sorter 1)",
+        "sizeX": 3,
+        "sizeY": 4,
+        "row": 3,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "counter_1",
+                  "type": "timeseries",
+                  "label": "Counter 1",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 9999,
+            "gaugeType": "simpleDigital",
+            "donutStartAngle": 90,
+            "neonGlowBrightness": 0,
+            "dashThickness": 0,
+            "roundedLineCap": false,
+            "title": "Counter 1",
+            "showTitle": true,
+            "unitTitle": "pcs",
+            "showUnitTitle": true,
+            "showTimestamp": false,
+            "gaugeColor": "#4CAF50",
+            "levelColors": ["#4CAF50"],
+            "showMinMax": false,
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#4CAF50",
+            "backgroundColor": "#FFFFFF",
+            "digitalFont": {
+              "size": 36,
+              "family": "Roboto Mono"
+            }
+          },
+          "title": "Counter 1 - Sorter 1",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_counter_2": {
+        "isSystemType": true,
+        "bundleAlias": "digital_gauges",
+        "typeAlias": "digital_simple_gauge",
+        "type": "latest",
+        "title": "Counter 2 (Sorter 2)",
+        "sizeX": 3,
+        "sizeY": 4,
+        "row": 3,
+        "col": 3,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "counter_2",
+                  "type": "timeseries",
+                  "label": "Counter 2",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 9999,
+            "gaugeType": "simpleDigital",
+            "title": "Counter 2",
+            "showTitle": true,
+            "unitTitle": "pcs",
+            "showUnitTitle": true,
+            "showTimestamp": false,
+            "gaugeColor": "#2196F3",
+            "levelColors": ["#2196F3"],
+            "showMinMax": false,
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#2196F3",
+            "backgroundColor": "#FFFFFF",
+            "digitalFont": {
+              "size": 36,
+              "family": "Roboto Mono"
+            }
+          },
+          "title": "Counter 2 - Sorter 2",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_counter_3": {
+        "isSystemType": true,
+        "bundleAlias": "digital_gauges",
+        "typeAlias": "digital_simple_gauge",
+        "type": "latest",
+        "title": "Counter 3 (Sorter 3)",
+        "sizeX": 3,
+        "sizeY": 4,
+        "row": 3,
+        "col": 6,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "counter_3",
+                  "type": "timeseries",
+                  "label": "Counter 3",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 9999,
+            "gaugeType": "simpleDigital",
+            "title": "Counter 3",
+            "showTitle": true,
+            "unitTitle": "pcs",
+            "showUnitTitle": true,
+            "showTimestamp": false,
+            "gaugeColor": "#FF9800",
+            "levelColors": ["#FF9800"],
+            "showMinMax": false,
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#FF9800",
+            "backgroundColor": "#FFFFFF",
+            "digitalFont": {
+              "size": 36,
+              "family": "Roboto Mono"
+            }
+          },
+          "title": "Counter 3 - Sorter 3",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_total_products": {
+        "isSystemType": true,
+        "bundleAlias": "digital_gauges",
+        "typeAlias": "digital_simple_gauge",
+        "type": "latest",
+        "title": "Total Products Sorted",
+        "sizeX": 5,
+        "sizeY": 4,
+        "row": 3,
+        "col": 9,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "products_total",
+                  "type": "timeseries",
+                  "label": "Total Products",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 99999,
+            "gaugeType": "simpleDigital",
+            "title": "Total Products",
+            "showTitle": true,
+            "unitTitle": "pcs",
+            "showUnitTitle": true,
+            "showTimestamp": false,
+            "gaugeColor": "#9C27B0",
+            "levelColors": ["#9C27B0"],
+            "showMinMax": false,
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#9C27B0",
+            "backgroundColor": "#FFFFFF",
+            "digitalFont": {
+              "size": 42,
+              "family": "Roboto Mono"
+            }
+          },
+          "title": "Total Products Sorted",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_products_timeseries": {
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_timeseries",
+        "type": "timeseries",
+        "title": "Products Over Time",
+        "sizeX": 8,
+        "sizeY": 6,
+        "row": 7,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "products_total",
+                  "type": "timeseries",
+                  "label": "Total Products",
+                  "color": "#9C27B0",
+                  "settings": {
+                    "showLines": true,
+                    "fillLines": true,
+                    "showPoints": false,
+                    "lineWidth": 2,
+                    "tooltipValueFormatter": "return value + ' pcs';"
+                  }
+                },
+                {
+                  "name": "counter_1",
+                  "type": "timeseries",
+                  "label": "Counter 1",
+                  "color": "#4CAF50",
+                  "settings": {
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "lineWidth": 2,
+                    "tooltipValueFormatter": "return value + ' pcs';"
+                  }
+                },
+                {
+                  "name": "counter_2",
+                  "type": "timeseries",
+                  "label": "Counter 2",
+                  "color": "#2196F3",
+                  "settings": {
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "lineWidth": 2,
+                    "tooltipValueFormatter": "return value + ' pcs';"
+                  }
+                },
+                {
+                  "name": "counter_3",
+                  "type": "timeseries",
+                  "label": "Counter 3",
+                  "color": "#FF9800",
+                  "settings": {
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "lineWidth": 2,
+                    "tooltipValueFormatter": "return value + ' pcs';"
+                  }
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 3600000
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 500
+            }
+          },
+          "settings": {
+            "shadowSize": 4,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "title": "Time",
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "title": "Count",
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "showTooltip": true,
+            "tooltipIndividual": true,
+            "tooltipCumulative": false,
+            "grid": {
+              "color": "#545454",
+              "backgroundColor": "#FFFFFF",
+              "tickColor": "#DDDDDD",
+              "outlineWidth": 1,
+              "verticalLines": true,
+              "horizontalLines": true
+            },
+            "legend": {
+              "show": true,
+              "position": "nw",
+              "showValues": true
+            },
+            "comparison": {
+              "comparisonEnabled": false
+            }
+          },
+          "title": "Products Over Time",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_counter_distribution_bar": {
+        "isSystemType": true,
+        "bundleAlias": "charts",
+        "typeAlias": "basic_bar",
+        "type": "latest",
+        "title": "Counter Distribution",
+        "sizeX": 6,
+        "sizeY": 6,
+        "row": 7,
+        "col": 8,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "counter_1",
+                  "type": "timeseries",
+                  "label": "Sorter 1",
+                  "color": "#4CAF50",
+                  "settings": {}
+                },
+                {
+                  "name": "counter_2",
+                  "type": "timeseries",
+                  "label": "Sorter 2",
+                  "color": "#2196F3",
+                  "settings": {}
+                },
+                {
+                  "name": "counter_3",
+                  "type": "timeseries",
+                  "label": "Sorter 3",
+                  "color": "#FF9800",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "barAlignment": "vertical",
+            "showBarLabel": true,
+            "barLabelPosition": "top",
+            "showBarValue": true,
+            "barValueFont": {
+              "size": 14,
+              "family": "Roboto",
+              "weight": "bold"
+            },
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "animation": true,
+            "showGrid": true,
+            "yaxis": {
+              "title": "Products Count",
+              "showLabels": true,
+              "tickDecimals": 0
+            },
+            "xaxis": {
+              "title": "Sorter",
+              "showLabels": true
+            },
+            "borderRadius": 4,
+            "barGap": 0.3,
+            "background": {
+              "type": "color",
+              "color": "#FFFFFF"
+            }
+          },
+          "title": "Counter Distribution",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_alarm_table": {
+        "isSystemType": true,
+        "bundleAlias": "alarm",
+        "typeAlias": "alarms_table",
+        "type": "alarm",
+        "title": "Alarms",
+        "sizeX": 14,
+        "sizeY": 5,
+        "row": 13,
+        "col": 0,
+        "config": {
+          "datasources": [],
+          "alarmSource": {
+            "type": "entity",
+            "entityAliasId": "conveyor_belt_device",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Created Time",
+                "settings": {
+                  "useCellContentFunction": false
+                }
+              },
+              {
+                "name": "originator",
+                "type": "alarm",
+                "label": "Originator",
+                "settings": {}
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Alarm Type",
+                "settings": {}
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Severity",
+                "settings": {
+                  "useCellContentFunction": true,
+                  "cellContentFunction": "if (value === 'CRITICAL') return '<span style=\"color: #F44336; font-weight: bold;\">CRITICAL</span>';\nif (value === 'MAJOR') return '<span style=\"color: #FF9800; font-weight: bold;\">MAJOR</span>';\nif (value === 'MINOR') return '<span style=\"color: #FFEB3B; font-weight: bold;\">MINOR</span>';\nif (value === 'WARNING') return '<span style=\"color: #FFC107; font-weight: bold;\">WARNING</span>';\nreturn value;"
+                }
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "settings": {
+                  "useCellContentFunction": true,
+                  "cellContentFunction": "if (value === 'ACTIVE_UNACK') return '<span style=\"color: #F44336;\">Active (Unack)</span>';\nif (value === 'ACTIVE_ACK') return '<span style=\"color: #FF9800;\">Active (Ack)</span>';\nif (value === 'CLEARED_UNACK') return '<span style=\"color: #4CAF50;\">Cleared (Unack)</span>';\nif (value === 'CLEARED_ACK') return '<span style=\"color: #9E9E9E;\">Cleared (Ack)</span>';\nreturn value;"
+                }
+              }
+            ]
+          },
+          "settings": {
+            "enableFilter": true,
+            "enableStickyAction": true,
+            "enableStickyHeader": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-createdTime",
+            "showTitle": true,
+            "title": "Conveyor Belt Alarms",
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "alarmSeverityList": ["CRITICAL", "MAJOR", "MINOR", "WARNING"],
+            "alarmStatusList": ["ACTIVE_UNACK", "ACTIVE_ACK", "CLEARED_UNACK", "CLEARED_ACK"],
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "displayActivity": true,
+            "displayDetails": true,
+            "entitiesTitle": "Alarms",
+            "rowStyleFunction": "if (entity.severity === 'CRITICAL') { return {backgroundColor: 'rgba(244, 67, 54, 0.08)'}; }\nif (entity.severity === 'MAJOR') { return {backgroundColor: 'rgba(255, 152, 0, 0.08)'}; }\nreturn {};"
+          },
+          "title": "Conveyor Belt Alarms",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_live_event_table": {
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "timeseries_table",
+        "type": "timeseries",
+        "title": "Live Sorting Events",
+        "sizeX": 14,
+        "sizeY": 6,
+        "row": 18,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "current_product_id",
+                  "type": "timeseries",
+                  "label": "Product ID",
+                  "decimals": 0,
+                  "settings": {}
+                },
+                {
+                  "name": "active_sorter",
+                  "type": "timeseries",
+                  "label": "Active Sorter",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value === 1) return '<span style=\"color: #4CAF50; font-weight: bold;\">Sorter 1</span>';\nif (value === 2) return '<span style=\"color: #2196F3; font-weight: bold;\">Sorter 2</span>';\nif (value === 3) return '<span style=\"color: #FF9800; font-weight: bold;\">Sorter 3</span>';\nif (value === 0 || value === null) return '<span style=\"color: #9E9E9E;\">None</span>';\nreturn value;"
+                  }
+                },
+                {
+                  "name": "product_type",
+                  "type": "timeseries",
+                  "label": "Product Type",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value === 'Type A') return '<span style=\"color: #4CAF50; font-weight: bold;\">Type A</span>';\nif (value === 'Type B') return '<span style=\"color: #2196F3; font-weight: bold;\">Type B</span>';\nif (value === 'Type C') return '<span style=\"color: #FF9800; font-weight: bold;\">Type C</span>';\nreturn '<span style=\"color: #9E9E9E;\">' + value + '</span>';"
+                  }
+                },
+                {
+                  "name": "machine_status",
+                  "type": "timeseries",
+                  "label": "Machine Status",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "if (value === 'running') return '<span style=\"color: #4CAF50;\">Running</span>';\nif (value === 'stop') return '<span style=\"color: #9E9E9E;\">Stopped</span>';\nif (value === 'jam') return '<span style=\"color: #F44336; font-weight: bold;\">JAM</span>';\nif (value === 'emergency') return '<span style=\"color: #F44336; font-weight: bold;\">EMERGENCY</span>';\nreturn value;"
+                  }
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "realtime": {
+              "timewindowMs": 1800000
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 100
+            }
+          },
+          "settings": {
+            "showTimestamp": true,
+            "enableFilter": true,
+            "enableStickyHeader": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-ts",
+            "showTitle": true,
+            "title": "Live Sorting Events",
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "displayEntityName": false,
+            "displayEntityLabel": false,
+            "showCellActionsMenu": false,
+            "rowStyleFunction": "if (entity['machine_status'] === 'jam' || entity['machine_status'] === 'emergency') { return {backgroundColor: 'rgba(244, 67, 54, 0.08)'}; }\nreturn {};"
+          },
+          "title": "Live Sorting Events",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_uptime_display": {
+        "isSystemType": true,
+        "bundleAlias": "cards",
+        "typeAlias": "value_card",
+        "type": "latest",
+        "title": "System Uptime",
+        "sizeX": 4,
+        "sizeY": 4,
+        "row": 24,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "esp32_uptime_sec",
+                  "type": "timeseries",
+                  "label": "Uptime",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "var totalSec = parseInt(value);\nvar hours = Math.floor(totalSec / 3600);\nvar minutes = Math.floor((totalSec % 3600) / 60);\nvar seconds = totalSec % 60;\nvar pad = function(n) { return n < 10 ? '0' + n : n; };\nreturn '<span style=\"font-size: 28px; font-weight: bold; font-family: Roboto Mono, monospace; color: #2196F3;\">' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds) + '</span>';"
+                  }
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "labelPosition": "top",
+            "label": "ESP32 Uptime",
+            "cardType": "value",
+            "icon": "schedule",
+            "iconSize": 40,
+            "iconColor": "#2196F3",
+            "background": {
+              "type": "color",
+              "color": "#FFFFFF"
+            },
+            "padding": "16px"
+          },
+          "title": "System Uptime",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_wifi_rssi_gauge": {
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge",
+        "type": "latest",
+        "title": "WiFi Signal Strength",
+        "sizeX": 5,
+        "sizeY": 4,
+        "row": 24,
+        "col": 4,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "wifi_rssi",
+                  "type": "timeseries",
+                  "label": "WiFi RSSI",
+                  "units": "dBm",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": -100,
+            "maxValue": 0,
+            "showUnitTitle": true,
+            "unitTitle": "dBm",
+            "majorTicksCount": 11,
+            "minorTicks": 5,
+            "valueBox": true,
+            "valueInt": 3,
+            "valueDec": 0,
+            "showTitle": true,
+            "title": "WiFi RSSI",
+            "gaugeType": "arc",
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#2196F3",
+            "colorPlate": "#FFFFFF",
+            "colorMajorTicks": "#444444",
+            "colorMinorTicks": "#666666",
+            "colorNeedle": "#F44336",
+            "colorNeedleEnd": "#F44336",
+            "colorValueText": "#333333",
+            "colorValueBoxRect": "#EEEEEE",
+            "colorValueBoxRectEnd": "#EEEEEE",
+            "colorValueBoxBackground": "#FFFFFF",
+            "highlights": [
+              {
+                "from": -100,
+                "to": -80,
+                "color": "#F44336"
+              },
+              {
+                "from": -80,
+                "to": -60,
+                "color": "#FF9800"
+              },
+              {
+                "from": -60,
+                "to": -40,
+                "color": "#FFEB3B"
+              },
+              {
+                "from": -40,
+                "to": 0,
+                "color": "#4CAF50"
+              }
+            ],
+            "highlightsWidth": 15,
+            "showBorder": true,
+            "numbersFont": {
+              "size": 18,
+              "family": "Roboto"
+            },
+            "titleFont": {
+              "size": 18,
+              "family": "Roboto"
+            },
+            "unitsFont": {
+              "size": 16,
+              "family": "Roboto"
+            },
+            "valueFont": {
+              "size": 24,
+              "family": "Roboto Mono"
+            },
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "linear"
+          },
+          "title": "WiFi Signal Strength (RSSI)",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      },
+      "widget_free_heap_gauge": {
+        "isSystemType": true,
+        "bundleAlias": "analogue_gauges",
+        "typeAlias": "radial_gauge",
+        "type": "latest",
+        "title": "ESP32 Free Heap Memory",
+        "sizeX": 5,
+        "sizeY": 4,
+        "row": 24,
+        "col": 9,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "conveyor_belt_device",
+              "dataKeys": [
+                {
+                  "name": "free_heap_bytes",
+                  "type": "timeseries",
+                  "label": "Free Heap",
+                  "units": "bytes",
+                  "decimals": 0,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {
+            "minValue": 0,
+            "maxValue": 320000,
+            "showUnitTitle": true,
+            "unitTitle": "bytes",
+            "majorTicksCount": 9,
+            "minorTicks": 5,
+            "valueBox": true,
+            "valueInt": 6,
+            "valueDec": 0,
+            "showTitle": true,
+            "title": "Free Heap",
+            "gaugeType": "arc",
+            "gaugeWidthScale": 0.75,
+            "defaultColor": "#4CAF50",
+            "colorPlate": "#FFFFFF",
+            "colorMajorTicks": "#444444",
+            "colorMinorTicks": "#666666",
+            "colorNeedle": "#F44336",
+            "colorNeedleEnd": "#F44336",
+            "colorValueText": "#333333",
+            "colorValueBoxRect": "#EEEEEE",
+            "colorValueBoxRectEnd": "#EEEEEE",
+            "colorValueBoxBackground": "#FFFFFF",
+            "highlights": [
+              {
+                "from": 0,
+                "to": 50000,
+                "color": "#F44336"
+              },
+              {
+                "from": 50000,
+                "to": 100000,
+                "color": "#FF9800"
+              },
+              {
+                "from": 100000,
+                "to": 200000,
+                "color": "#FFEB3B"
+              },
+              {
+                "from": 200000,
+                "to": 320000,
+                "color": "#4CAF50"
+              }
+            ],
+            "highlightsWidth": 15,
+            "showBorder": true,
+            "numbersFont": {
+              "size": 16,
+              "family": "Roboto"
+            },
+            "titleFont": {
+              "size": 18,
+              "family": "Roboto"
+            },
+            "unitsFont": {
+              "size": 14,
+              "family": "Roboto"
+            },
+            "valueFont": {
+              "size": 22,
+              "family": "Roboto Mono"
+            },
+            "animation": true,
+            "animationDuration": 500,
+            "animationRule": "linear"
+          },
+          "title": "ESP32 Free Heap Memory",
+          "showTitle": true,
+          "titleStyle": {
+            "fontSize": "14px",
+            "fontWeight": 500
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "conveyor_belt_device": {
+        "id": "conveyor_belt_device",
+        "alias": "Conveyor Belt Device",
+        "filter": {
+          "type": "singleEntity",
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "REPLACE_WITH_YOUR_DEVICE_ID"
+          }
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "realtime": {
+        "timewindowMs": 3600000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 500
+      }
+    },
+    "settings": {
+      "stateControllerId": "default",
+      "showTitle": true,
+      "showDashboardsSelect": false,
+      "showEntitiesSelect": false,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "titleColor": "#333333",
+      "showFiltersSelect": false
+    },
+    "states": {
+      "default": {
+        "name": "Conveyor Belt Sorting System",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "widget_machine_status": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "mobileHeight": null,
+                "row": 0,
+                "col": 0
+              },
+              "widget_mode_indicator": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "mobileHeight": null,
+                "row": 0,
+                "col": 6
+              },
+              "widget_emergency_status": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "mobileHeight": null,
+                "row": 0,
+                "col": 10
+              },
+              "widget_counter_1": {
+                "sizeX": 3,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 3,
+                "col": 0
+              },
+              "widget_counter_2": {
+                "sizeX": 3,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 3,
+                "col": 3
+              },
+              "widget_counter_3": {
+                "sizeX": 3,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 3,
+                "col": 6
+              },
+              "widget_total_products": {
+                "sizeX": 5,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 3,
+                "col": 9
+              },
+              "widget_products_timeseries": {
+                "sizeX": 8,
+                "sizeY": 6,
+                "mobileHeight": null,
+                "row": 7,
+                "col": 0
+              },
+              "widget_counter_distribution_bar": {
+                "sizeX": 6,
+                "sizeY": 6,
+                "mobileHeight": null,
+                "row": 7,
+                "col": 8
+              },
+              "widget_alarm_table": {
+                "sizeX": 14,
+                "sizeY": 5,
+                "mobileHeight": null,
+                "row": 13,
+                "col": 0
+              },
+              "widget_live_event_table": {
+                "sizeX": 14,
+                "sizeY": 6,
+                "mobileHeight": null,
+                "row": 18,
+                "col": 0
+              },
+              "widget_uptime_display": {
+                "sizeX": 4,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 24,
+                "col": 0
+              },
+              "widget_wifi_rssi_gauge": {
+                "sizeX": 5,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 24,
+                "col": 4
+              },
+              "widget_free_heap_gauge": {
+                "sizeX": 5,
+                "sizeY": 4,
+                "mobileHeight": null,
+                "row": 24,
+                "col": 9
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#F0F0F0",
+              "columns": 14,
+              "margin": 8,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%"
+            }
+          }
+        }
+      }
+    }
+  }
+}
